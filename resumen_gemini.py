@@ -12,8 +12,7 @@ def leer_resenas(archivo, producto):
             if fila["producto"] == producto:
                 resenas.append(fila["resena"])
     return resenas
-resenas = leer_resenas("resenas_excel.csv", "tenis")
-resenas_botas = leer_resenas("resenas_excel.csv", "botas")
+
 def armar_texto(lista):
     texto = ""
     for resena in lista:
@@ -44,14 +43,15 @@ def calcular_costo(uso):        # ← aquí, nueva
     usd_salida = (uso.candidates_token_count / 1_000_000) * 2.50
     return (usd_entrada + usd_salida) * 3309.55
 
-for lista in [resenas, resenas_botas]:
+for producto in ["tenis", "botas", "sandalias"]:
+    lista = leer_resenas("resenas_excel.csv", producto)
     respuesta = resumir(lista)
+    print("Producto:", producto)
     print(respuesta.text)
-    
-
     uso = respuesta.usage_metadata
     print("Entrada:", uso.prompt_token_count)
     print("Salida:", uso.candidates_token_count)
     print("Total:", uso.total_token_count)
     print("Costo aprox (COP):", round(calcular_costo(uso), 2))
     print("---")
+    
