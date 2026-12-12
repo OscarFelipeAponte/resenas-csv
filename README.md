@@ -11,3 +11,4 @@ Lee reseñas de clientes desde un archivo CSV y le pide a Gemini el problema pri
 ## Datos
 
 resenas_excel.csv tiene las columnas producto y resena, separadas por punto y coma (formato de Excel en español). Las reseñas son inventadas, de ejemplo.
+![Resultado de resumen_gemini.py](demo.png.png)
